@@ -1,0 +1,22 @@
+{
+  "name": "votechain",
+  "version": "1.0.0",
+  "description": "",
+  "main": "truffle-config.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "volta": {
+    "node": "20.20.2"
+  },
+  "dependencies": {
+    "web3": "^4.16.0"
+  }
+}
