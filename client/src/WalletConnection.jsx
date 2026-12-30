@@ -36,24 +36,44 @@ function WalletConnection() {
   }
 
   return (
-    <div>
-      <h2>VoteChain Wallet</h2>
-
+    <section className="wallet-panel" aria-label="Wallet connection">
       {!account ? (
-        <button onClick={connectWallet}>
-          Connect Wallet
-        </button>
+        <>
+          <div className="wallet-copy">
+            <span className="wallet-label">WALLET</span>
+            <span className="wallet-hint">Connect to view your election</span>
+          </div>
+          <button className="connect-button" onClick={connectWallet}>
+            <span className="connect-dot" aria-hidden="true" />
+            Connect wallet
+          </button>
+        </>
       ) : (
-        <div>
-          <p>Connected Account: {account}</p>
-          <p>Chain ID: {chainId}</p>
-
-          <h3>Election Status</h3>
-          <p>Started: {String(electionStarted)}</p>
-          <p>Ended: {String(electionEnded)}</p>
+        <div className="wallet-connected">
+          <div className="wallet-connected-heading">
+            <span className="wallet-label">CONNECTED WALLET</span>
+            <span className="connection-indicator">
+              <span className="connect-dot" aria-hidden="true" />
+              Connected
+            </span>
+          </div>
+          <p className="wallet-account">{account}</p>
+          <div className="wallet-details">
+            <span>Chain ID <strong>{chainId}</strong></span>
+            <span>
+              Election{" "}
+              <strong className="wallet-election-status">
+                {electionEnded
+                  ? "Ended"
+                  : electionStarted
+                  ? "In progress"
+                  : "Not started"}
+              </strong>
+            </span>
+          </div>
         </div>
       )}
-    </div>
+    </section>
   );
 }
 

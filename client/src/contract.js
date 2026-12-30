@@ -3,7 +3,7 @@ import { Web3 } from "web3";
 import VotingJSON from "./contracts/Voting.json";
 
 const CONTRACT_ADDRESS =
-  "0x76Ed78cba4fA56939e000D82E5Ccfe32D03d785f";
+  "0x694094Ee451cBB8709d39cD620970377D3e99382";
 
 export async function getVotingContract() {
   if (!window.ethereum) {

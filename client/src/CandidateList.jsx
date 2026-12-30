@@ -118,59 +118,102 @@ function CandidateList() {
   }, []);
 
   if (loading) {
-    return <p>Loading candidates...</p>;
+    return (
+      <section className="candidates-section">
+        <div className="loading-card" role="status">
+          <span className="loading-spinner" aria-hidden="true" />
+          Loading candidates...
+        </div>
+      </section>
+    );
   }
 
   return (
-    <div>
-      <h2>Election Candidates</h2>
-
-      <p>Connected Wallet: {account || "Not connected"}</p>
-
-      <p>
-        Election Status:{" "}
-        {electionEnded
-          ? "Ended"
-          : electionStarted
-          ? "Started"
-          : "Not started"}
-      </p>
+    <section className="candidates-section">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">THE BALLOT</p>
+          <h2>Election candidates</h2>
+          <p className="section-description">
+            Review the candidates and cast your vote when the election is open.
+          </p>
+        </div>
+        <span
+          className={`election-badge ${
+            electionEnded
+              ? "election-badge-ended"
+              : electionStarted
+              ? "election-badge-live"
+              : "election-badge-pending"
+          }`}
+        >
+          <span className="badge-dot" aria-hidden="true" />
+          {electionEnded
+            ? "Election ended"
+            : electionStarted
+            ? "Voting is open"
+            : "Not started"}
+        </span>
+      </div>
 
       {!account ? (
-        <p>Please connect your MetaMask wallet.</p>
+        <p className="voter-notice">
+          Connect your wallet to check your eligibility and vote.
+        </p>
       ) : !isRegistered ? (
-        <p>Your wallet is not registered to vote.</p>
+        <p className="voter-notice">
+          This wallet is not registered to vote in this election.
+        </p>
       ) : hasVoted ? (
-        <p>You have already voted.</p>
+        <p className="voter-notice voter-notice-success">
+          Your vote has been recorded. Thank you for taking part.
+        </p>
       ) : null}
 
       {candidates.length === 0 ? (
-        <p>No candidates available.</p>
+        <div className="empty-state">
+          <span className="empty-state-icon" aria-hidden="true">◎</span>
+          <h3>No candidates yet</h3>
+          <p>Candidates will appear here once they have been added.</p>
+        </div>
       ) : (
-        candidates.map((candidate) => (
-          <div key={candidate.id}>
-            <h3>{candidate.name}</h3>
-            <p>{candidate.description}</p>
-            <p>Votes: {candidate.voteCount}</p>
-
-            <button
-              onClick={() => castVote(candidate.id)}
-              disabled={
-                !account ||
-                !isRegistered ||
-                hasVoted ||
-                !electionStarted ||
-                electionEnded
-              }
-            >
-              Vote for {candidate.name}
-            </button>
-
-            <hr />
-          </div>
-        ))
+        <div className="candidate-grid">
+          {candidates.map((candidate, index) => (
+            <article className="candidate-card" key={candidate.id}>
+              <div className="candidate-card-top">
+                <span className="candidate-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="candidate-symbol" aria-hidden="true">
+                  {candidate.name.slice(0, 1).toUpperCase()}
+                </span>
+              </div>
+              <h3>{candidate.name}</h3>
+              <p className="candidate-description">{candidate.description}</p>
+              <div className="candidate-card-footer">
+                <span className="vote-count">
+                  <strong>{candidate.voteCount}</strong>
+                  {candidate.voteCount === 1 ? " vote" : " votes"}
+                </span>
+                <button
+                  className="vote-button"
+                  onClick={() => castVote(candidate.id)}
+                  disabled={
+                    !account ||
+                    !isRegistered ||
+                    hasVoted ||
+                    !electionStarted ||
+                    electionEnded
+                  }
+                >
+                  Cast vote <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
       )}
-    </div>
+    </section>
   );
 }
 
